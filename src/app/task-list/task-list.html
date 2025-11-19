@@ -1,0 +1,33 @@
+<table>
+  <thead>
+  <tr>
+    <th>Name</th>
+    <th>Delete</th>
+    <th>changer état</th>
+    <th>details</th>
+  </tr>
+  </thead>
+  <tbody>
+@for(task of tasks; track task.name; let i = $index) {
+  @if(task.isFinished){
+    <tr class="finish">
+      <td>{{task.name}}</td>
+      <td><button (click)="delTask(i)">Delete</button> </td>
+      <td><button (click)="changeState(i)">reprendre</button></td>
+      <td><a [routerLink]="['/tasks', i]">detail</a></td>
+    </tr>
+  } @else {
+    <tr>
+      <td>{{task.name}}</td>
+      <td><button (click)="delTask(i)">Delete</button> </td>
+      <td><button (click)="changeState(i)">terminé</button></td>
+      <td><a [routerLink]="['/tasks', i]">detail</a></td>
+    </tr>
+  }
+
+}
+  </tbody>
+</table>
+
+<input [ngModel]="newTask()" (ngModelChange)="newTask.set($event)">
+<button (click)="addTask()">envoyer</button>

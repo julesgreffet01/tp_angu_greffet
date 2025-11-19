@@ -1,0 +1,16 @@
+/*#task {*/
+/*  display: flex;*/
+/*  gap: 5px;*/
+/*  margin: 5px;*/
+/*  padding: 5px;*/
+/*  border: 1px solid red;*/
+/*}*/
+
+.finish {
+  background-color: #ffeaa7;
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 10px 20px;
+}
