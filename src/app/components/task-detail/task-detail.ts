@@ -1,7 +1,8 @@
 import {Component, inject} from '@angular/core';
-import {ActivatedRoute} from '@angular/router';
-import {taskInterface} from '../task';
-import {Task} from '../task';
+import {ActivatedRoute, Router} from '@angular/router';
+import type {taskInterface} from '../../services/task';
+import {Task} from '../../services/task';
+import {handleBack, setback} from '../../utils/backPage';
 
 @Component({
   selector: 'app-task-detail',
@@ -12,9 +13,13 @@ import {Task} from '../task';
 export class TaskDetail {
   protected task: taskInterface;
   protected taskService: Task = inject(Task);
-  constructor(private route: ActivatedRoute)
+  constructor(private route: ActivatedRoute, private router: Router)
   {
     let index: number = Number(this.route.snapshot.paramMap.get('index'));
     this.task = this.taskService.getTasks()[index];
+    setback('/tasks/' + index);
+  }
+  clickBackPage(): void {
+    handleBack(this.router);
   }
 }

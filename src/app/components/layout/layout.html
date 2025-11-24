@@ -1,0 +1,13 @@
+<div class="layout">
+
+  <nav class="navbar">
+    @for (route of routes; track route.path) {
+      <a routerLink="{{route.path}}">{{route.name}}</a>
+    }
+  </nav>
+  <main class="content">
+    <router-outlet/>
+  </main>
+
+</div>
+

@@ -1,0 +1,20 @@
+.link {
+  color: black;
+  text-decoration: none;
+  padding: 10px;
+  margin: 5px;
+  background: #dddddd;
+  border-radius: 5px;
+  border: #ffeaa7 solid 1px;
+}
+.link:hover {
+  background: #ffeaa7;
+  transition-duration: 200ms;
+}
+
+#homeContent{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}

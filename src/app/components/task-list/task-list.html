@@ -1,0 +1,37 @@
+<div id="list-content">
+  <div class="content-child">
+    @for (task of tasks; track task.name; let i = $index) {
+      <div class="task-container">
+        <h1 class="task-name" [class.finish]="task.isFinished">
+          {{ task.name }}
+        </h1>
+        <p>{{ task.description }}</p>
+        <div class="action-container">
+          <button (click)="delTask(i)">Delete</button>
+          <button (click)="changeState(i)">
+            {{ task.isFinished ? 'reprendre' : 'finir' }}
+          </button>
+          <a [routerLink]="['/tasks', i]">detail</a>
+        </div>
+      </div>
+    }
+  </div>
+  <div class="content-child">
+    <div class="form-container">
+      <h2>Ajouter une task</h2>
+      <div class="input-group">
+        <label>Name : </label>
+        <input [ngModel]="newTaskName()" (ngModelChange)="newTaskName.set($event)">
+      </div>
+      <div class="input-group">
+        <label>Description : </label>
+        <textarea [ngModel]="newDescription()" (ngModelChange)="newDescription.set($event)">{{newDescription()}}</textarea>
+      </div>
+
+      <button (click)="addTask()">envoyer</button>
+    </div>
+  </div>
+</div>
+<div>
+  <button class="btn-retour" (click)="clickBackPage()">Retour</button>
+</div>

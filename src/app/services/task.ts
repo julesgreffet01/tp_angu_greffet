@@ -2,6 +2,7 @@ import {Injectable} from '@angular/core';
 
 export interface taskInterface {
   name: string;
+  description: string;
   isFinished: boolean;
 }
 
@@ -12,10 +13,12 @@ export class Task {
   public tasks: taskInterface[] = [
     {
       name: 'task 1',
+      description: 'description task 1',
       isFinished: false,
     },
     {
       name: 'task 2',
+      description: 'description task 2',
       isFinished: false,
     }
   ];
@@ -26,9 +29,10 @@ export class Task {
     }
   }
 
-  addTask(newTaskName: string) {
+  addTask(newTaskName: string, newDescription: string) {
     const task = {
       name: newTaskName,
+      description: newDescription,
       isFinished: false,
     }
     this.tasks.push(task);
