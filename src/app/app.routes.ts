@@ -9,10 +9,9 @@ export const routes: Routes = [
     path:'',
     component: Layout,
     children: [
-      { path: 'tasks', component: TaskList },
       { path: '', component: Home },
+      { path: 'tasks', component: TaskList },
       { path: 'tasks/:index', component: TaskDetail },
     ]
   }
-
 ];

@@ -1,2 +1,5 @@
-<p>task-detail works!</p>
-<p>{{task.name}}</p>
+<div>
+  <p>{{task.description}}</p>
+  <button (click)="changeState()">{{task.isFinished ? "reprendre" : "terminé"}}</button>
+  <button (click)="delTask()">supprimer</button>
+</div>

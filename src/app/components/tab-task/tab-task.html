@@ -1,0 +1,18 @@
+<table>
+  <thead>
+  <tr>
+    <th>Titre</th>
+    <th>Statut</th>
+    <th>Date de création</th>
+  </tr>
+  </thead>
+  <tbody>
+    @for (task of tasks(); track task.createdAt) {
+      <tr (click)="openTask($index)" [class.finish]="task.isFinished">
+        <td>{{ task.name }}</td>
+        <td>{{ task.isFinished ? "terminé" : "a faire" }}</td>
+        <td>{{ task.createdAt | date:'dd/MM/yyyy' }}</td>
+      </tr>
+    }
+  </tbody>
+</table>

@@ -4,6 +4,7 @@ export interface taskInterface {
   name: string;
   description: string;
   isFinished: boolean;
+  createdAt: Date;
 }
 
 @Injectable({
@@ -15,16 +16,17 @@ export class Task {
       name: 'task 1',
       description: 'description task 1',
       isFinished: false,
+      createdAt: new Date()
     },
     {
       name: 'task 2',
       description: 'description task 2',
       isFinished: false,
+      createdAt: new Date()
     }
   ];
   constructor() {
     if(localStorage.getItem('tasks')){
-      console.log('tasks');
       this.tasks = this.getTasks()
     }
   }
@@ -34,6 +36,7 @@ export class Task {
       name: newTaskName,
       description: newDescription,
       isFinished: false,
+      createdAt: new Date()
     }
     this.tasks.push(task);
     localStorage.setItem('tasks', JSON.stringify(this.tasks));

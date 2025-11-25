@@ -1,22 +1,26 @@
-import { Component } from '@angular/core';
-import {Router, RouterLink} from '@angular/router';
-import {handleBack, setback} from '../../utils/backPage';
+import {Component} from '@angular/core';
+import {setback} from '../../utils/backPage';
+import {Task, type taskInterface} from '../../services/task';
+import {TabTask} from '../tab-task/tab-task';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink],
   templateUrl: './home.html',
   styleUrl: './home.css',
+  imports: [
+    TabTask
+  ]
 })
 export class Home {
-  title = 'Home Page';
+  public title = 'Home page';
+  protected recentTask: taskInterface[] = []
 
-  constructor(private router: Router) {
+
+  constructor(private taskService: Task) {
+    this.recentTask = this.taskService.getTasks().filter((task: taskInterface) => {
+      return new Date(task.createdAt) > new Date(Date.now() - 2 * 60 * 60 * 1000);
+    });
     setback('/')
-  }
-
-  clickBackPage(): void {
-    handleBack(this.router);
   }
 
 }

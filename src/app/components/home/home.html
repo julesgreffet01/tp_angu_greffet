@@ -1,14 +1,13 @@
-<div>
-  <h1>{{title}}</h1>
-</div>
 <div id="homeContent">
-  <div>
-    <a class="link" routerLink="/tasks">Voir la liste des taches</a>
-  </div>
-  <div>
-    <button class="btn-retour" (click)="clickBackPage()">Retour</button>
+  <h1>Bienvenue dans cette application de gestion de tasks</h1>
+  <div id="rencent-tasks-container">
+    <h2>
+      Taches recemment ajoutées :
+    </h2>
+    <app-tab-task [tasks] = "recentTask"></app-tab-task>
   </div>
 </div>
+
 
 
 

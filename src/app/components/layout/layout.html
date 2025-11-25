@@ -1,13 +1,23 @@
 <div class="layout">
-
   <nav class="navbar">
-    @for (route of routes; track route.path) {
-      <a routerLink="{{route.path}}">{{route.name}}</a>
-    }
+    <div>
+      <h1>{{ pageTitle() }}</h1>
+    </div>
+    <div id="navBarLinks">
+      @for (route of routes; track route.path) {
+        @if ($index > 0 ) {
+          <span class="separator">|</span>
+        }
+        <a routerLink="{{route.path}}">{{ route.name }}</a>
+      }
+    </div>
   </nav>
   <main class="content">
-    <router-outlet/>
+    <router-outlet (activate)="onActivate($event)"/>
   </main>
+  <div id="divRetour">
+    <button class="btn-retour" (click)="clickBackPage()">Retour</button>
+  </div>
 
 </div>
 

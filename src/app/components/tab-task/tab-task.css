@@ -1,0 +1,39 @@
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+th, td {
+  padding: 12px 15px;
+  text-align: left;
+}
+
+thead {
+  background-color: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background-color 0.15s ease-in-out;
+}
+
+tbody tr:hover {
+  background-color: var(--popover);
+}
+
+
+tr:last-child {
+  border-bottom: none;
+}
+
+table tbody tr.finish {
+  font-weight: bold;
+  text-decoration: line-through;
+}
+
+

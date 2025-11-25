@@ -1,19 +1,34 @@
-.btn-retour{
-    background-color: #4CAF50;
-    border: none;
-    color: white;
-    padding: 10px 20px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 16px;
-    margin: 4px 2px;
-    cursor: pointer;
-    border-radius: 12px;
+* {
+  box-sizing: border-box;
 }
+
+
 
 p {
   white-space: normal;
   word-wrap: break-word;
   word-break: break-word;
 }
+
+body {
+  background-color: var(--background);
+}
+
+:root {
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(0 0% 0%);
+  --muted: hsl(0 12% 90%);
+  --muted-foreground: hsl(0 12% 30%);
+  --popover: hsl(0 0% 97%);
+  --popover-foreground: hsl(0 0% 0%);
+  --card: hsl(0 0% 98%);
+  --card-foreground: hsl(0 0% 0%);
+  --border: hsl(0 0% 95%);
+  --input: hsl(0 0% 92%);
+  --primary: hsl(0 0% 17%);
+  --primary-foreground: hsl(0 0% 77%);
+  --secondary: hsl(0 0% 75%);
+  --secondary-foreground: hsl(0 0% 15%);
+  --radius: 0.5rem;
+}
+
